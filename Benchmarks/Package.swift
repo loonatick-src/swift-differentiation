@@ -18,6 +18,12 @@ let package = Package(
                 .product(name: "CollectionsBenchmark", package: "swift-collections-benchmark"),
             ]
         ),
+        .executableTarget(
+            name: "FuzzBenchmarks",
+            dependencies: [
+                .product(name: "Differentiation", package: "swift-differentiation"),
+            ]
+        ),
         .testTarget(
             name: "BenchmarkTests",
             dependencies: [

@@ -7,20 +7,8 @@ import Glibc
 #endif
 
 enum CodegenBench {
-    static func runIfRequested() -> Bool {
+    static func run() {
         let args = CommandLine.arguments
-        if !args.contains("--codegen")
-            && !args.contains("--seed")
-            && !args.contains("--count")
-            && !args.contains("--size")
-            && !args.contains("--depth")
-            && !args.contains("--config")
-            && !args.contains("--out")
-            && !args.contains("--emit")
-            && !args.contains("-v")
-            && !args.contains("--verbose") {
-            return false
-        }
 
         var seedHex: String?
         var count: Int = 1000
@@ -153,7 +141,7 @@ enum CodegenBench {
             let generator = SwiftSourceGenerator(seed: seed, size: size, depth: depth)
             let source = generator.emitSource(count: count)
             writeGeneratedTests(source: source)
-            return true
+            return
         }
 
         let tests: [GeneratedTestCase]
@@ -236,7 +224,6 @@ enum CodegenBench {
         if verbose {
             print("wrote \(results.count) rows to \(outputPath)")
         }
-        return true
     }
 }
 
@@ -410,7 +397,7 @@ private func baselineMin(_ x: Float) -> Float { min(x, 0.25) }
 private func baselineMax(_ x: Float) -> Float { max(x, -0.25) }
 
 @differentiable(reverse)
-func unsafeBufferSumAD(_ values: [Float]) -> Float {
+private func unsafeBufferSumAD(_ values: [Float]) -> Float {
     values.withUnsafeBufferPointer { buffer in
         var sum: Float = 0
         for i in 0 ..< buffer.count {
@@ -421,7 +408,7 @@ func unsafeBufferSumAD(_ values: [Float]) -> Float {
 }
 
 @derivative(of: unsafeBufferSumAD)
-func vjpUnsafeBufferSumAD(_ values: [Float]) -> (value: Float, pullback: (Float) -> [Float].TangentVector) {
+private func vjpUnsafeBufferSumAD(_ values: [Float]) -> (value: Float, pullback: (Float) -> [Float].TangentVector) {
     let value = unsafeBufferSumAD(values)
     return (value, { v in
         Array<Float>.DifferentiableView(repeating: v, count: values.count)
@@ -1758,7 +1745,7 @@ enum Progress {
 // MARK: - Generated source
 
 enum GeneratedTestsPath {
-    static let project = "/root/swift-differentiation/Benchmarks/Sources/Benchmarks/GeneratedTestsData.swift"
+    static let project = "/root/swift-differentiation/Benchmarks/Sources/FuzzBenchmarks/GeneratedTestsData.swift"
 }
 
 final class SwiftSourceGenerator {

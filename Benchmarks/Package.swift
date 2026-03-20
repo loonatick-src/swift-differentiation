@@ -9,8 +9,12 @@ let package = Package(
     dependencies: [
         .package(path: ".."),
         .package(url: "https://github.com/apple/swift-collections-benchmark", from: "0.0.4"),
+        .package(url: "https://github.com/ordo-one/package-benchmark", from: "1.0.0"),
     ],
     targets: [
+        .target(
+            name: "BenchmarkSupport"
+        ),
         .executableTarget(
             name: "Benchmarks",
             dependencies: [
@@ -20,6 +24,18 @@ let package = Package(
         ),
         .executableTarget(
             name: "FuzzBenchmarks",
+            dependencies: [
+                .product(name: "Differentiation", package: "swift-differentiation"),
+                .product(name: "Benchmark", package: "package-benchmark"),
+                "BenchmarkSupport",
+            ],
+            path: "Benchmarks/FuzzBenchmarks",
+            plugins: [
+                .plugin(name: "BenchmarkPlugin", package: "package-benchmark"),
+            ]
+        ),
+        .executableTarget(
+            name: "FuzzBenchmarkEmit",
             dependencies: [
                 .product(name: "Differentiation", package: "swift-differentiation"),
             ]

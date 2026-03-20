@@ -537,7 +537,7 @@ private func baselineDictUpdate(_ dict: [Int: Float]) -> Float {
     return out[key]!
 }
 
-private func baselineTests(seed: Seed, size: Int) -> [GeneratedTestCase] {
+func baselineTests(seed: Seed, size: Int) -> [GeneratedTestCase] {
     var rng = Xoroshiro.fromSeed(seed)
     let count = max(1, size)
     let x: Float = Float(rng.nextDouble(in: -2.0, 2.0))
@@ -1745,7 +1745,12 @@ enum Progress {
 // MARK: - Generated source
 
 enum GeneratedTestsPath {
-    static let project = "/root/swift-differentiation/Benchmarks/Sources/FuzzBenchmarks/GeneratedTestsData.swift"
+    static let project: String = {
+        URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .appendingPathComponent("GeneratedTestsData.swift")
+            .path
+    }()
 }
 
 final class SwiftSourceGenerator {

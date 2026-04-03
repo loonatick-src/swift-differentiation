@@ -15,6 +15,9 @@ let package = Package(
         .target(
             name: "BenchmarkSupport"
         ),
+        .target(
+            name: "FuzzBenchmarkCodegen"
+        ),
         .executableTarget(
             name: "Benchmarks",
             dependencies: [
@@ -37,7 +40,7 @@ let package = Package(
         .executableTarget(
             name: "FuzzBenchmarkEmit",
             dependencies: [
-                .product(name: "Differentiation", package: "swift-differentiation"),
+                "FuzzBenchmarkCodegen",
             ]
         ),
         .testTarget(
